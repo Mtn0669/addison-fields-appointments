@@ -12,10 +12,10 @@ const PORT = process.env.PORT || 3000;
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(session({
-  secret: 'addison-fields-secret-key',
+  secret: process.env.SESSION_SECRET || require('crypto').randomBytes(32).toString('hex'), // set SESSION_SECRET in production
   resave: false,
   saveUninitialized: false,
-  cookie: { secure: false, maxAge: 24 * 60 * 60 * 1000 } // 24 hours
+  cookie: { secure: process.env.NODE_ENV === 'production', httpOnly: true, sameSite: 'lax', maxAge: 24 * 60 * 60 * 1000 } // 24 hours
 }));
 
 // Static files
